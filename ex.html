@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamour Beauty Salon - Premium Beauty Services</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+      /* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  line-height: 1.6;
+  color: #333;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  color: #2c1810;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(45deg, #d4af37, #f4e4bc);
+}
+
+/* Buttons */
+.btn {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-primary {
+  background: linear-gradient(45deg, #d4af37, #f4e4bc);
+  color: #2c1810;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #d4af37;
+  border: 2px solid #d4af37;
+}
+
+.btn-secondary:hover {
+  background: #d4af37;
+  color: #2c1810;
+}
+
+/* Navigation */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+.nav-logo h2 {
+  color: #d4af37;
+  font-size: 1.8rem;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: #d4af37;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #d4af37;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.bar {
+  width: 25px;
+  height: 3px;
+  background: #333;
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 20px 50px;
+  background: linear-gradient(135deg, #faf8f5 0%, #f5f1eb 100%);
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 600px;
+  margin-right: 2rem;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  color: #2c1810;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-image {
+  flex: 1;
+  text-align: center;
+}
+
+.hero-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* About Section */
+.about {
+  padding: 100px 0;
+  background: #fff;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-description {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.about-features {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.feature i {
+  font-size: 2rem;
+  color: #d4af37;
+  width: 60px;
+  text-align: center;
+}
+
+.feature h4 {
+  color: #2c1810;
+  margin-bottom: 0.5rem;
+}
+
+.feature p {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.about-image img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Services Section */
+.services {
+  padding: 100px 0;
+  background: #faf8f5;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.service-card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.service-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(45deg, #d4af37, #f4e4bc);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+}
+
+.service-icon i {
+  font-size: 2rem;
+  color: #2c1810;
+}
+
+.service-card h3 {
+  color: #2c1810;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.service-card p {
+  color: #666;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.service-price {
+  font-weight: 600;
+  color: #d4af37;
+  font-size: 1.1rem;
+}
+
+/* Gallery Section */
+.gallery {
+  padding: 100px 0;
+  background: #fff;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  aspect-ratio: 1;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.gallery-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(212, 175, 55, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+.gallery-overlay h4 {
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+/* Testimonials Section */
+.testimonials {
+  padding: 100px 0;
+  background: #faf8f5;
+}
+
+.testimonials-slider {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.testimonial {
+  display: none;
+  text-align: center;
+  padding: 2rem;
+}
+
+.testimonial.active {
+  display: block;
+}
+
+.stars {
+  color: #d4af37;
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.testimonial p {
+  font-size: 1.1rem;
+  color: #666;
+  font-style: italic;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.testimonial-author img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-author h4 {
+  color: #2c1810;
+  margin-bottom: 0.25rem;
+}
+
+.testimonial-author span {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.testimonial-dots {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.dot {
+  height: 12px;
+  width: 12px;
+  margin: 0 5px;
+  background-color: #ccc;
+  border-radius: 50%;
+  display: inline-block;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.dot.active,
+.dot:hover {
+  background-color: #d4af37;
+}
+
+/* Contact Section */
+.contact {
+  padding: 100px 0;
+  background: #fff;
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.contact-item i {
+  font-size: 1.5rem;
+  color: #d4af37;
+  width: 30px;
+  margin-top: 0.25rem;
+}
+
+.contact-item h4 {
+  color: #2c1810;
+  margin-bottom: 0.5rem;
+}
+
+.contact-item p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #d4af37;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Footer */
+.footer {
+  background: #2c1810;
+  color: #fff;
+  padding: 50px 0 20px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-section h3,
+.footer-section h4 {
+  color: #d4af37;
+  margin-bottom: 1rem;
+}
+
+.footer-section p {
+  color: #ccc;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-section ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+  color: #d4af37;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.social-links a {
+  width: 40px;
+  height: 40px;
+  background: #d4af37;
+  color: #2c1810;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.social-links a:hover {
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid #444;
+  color: #ccc;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 5% auto;
+  padding: 2rem;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  position: absolute;
+  right: 20px;
+  top: 15px;
+}
+
+.close:hover {
+  color: #d4af37;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .nav-menu {
+    position: fixed;
+    left: -100%;
+    top: 70px;
+    flex-direction: column;
+    background-color: rgba(255, 255, 255, 0.98);
+    width: 100%;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+    padding: 2rem 0;
+  }
+
+  .nav-menu.active {
+    left: 0;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-toggle.active .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .nav-toggle.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 120px 20px 50px;
+  }
+
+  .hero-content {
+    margin-right: 0;
+    margin-bottom: 2rem;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .contact-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .modal-content {
+    margin: 10% auto;
+    width: 95%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Loading animation */
+.loading {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+.loading.loaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Glamour</h2>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#services" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#gallery" class="nav-link">Gallery</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="nav-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Transform Your Beauty</h1>
+            <p class="hero-subtitle">Experience luxury beauty treatments in our premium salon</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="openBookingModal()">Book Appointment</button>
+                <button class="btn btn-secondary">View Services</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="img/coming10.jpg" alt="Beauty Salon Interior">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+              <div class="about-image">
+                    <img src="img/coming6.jpeg" alt="Our Team">
+                </div>
+                <div class="about-text">
+                    <h2 class="section-title">About Glamour</h2>
+                    <p class="about-description">
+                        With over 15 years of experience, Glamour Beauty Salon has been the premier destination for luxury beauty treatments. Our team of expert stylists and beauticians are dedicated to enhancing your natural beauty with the latest techniques and premium products.
+                    </p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fas fa-award"></i>
+                            <div>
+                                <h4>Award Winning</h4>
+                                <p>Recognized for excellence in beauty services</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h4>Expert Team</h4>
+                                <p>Certified professionals with years of experience</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-leaf"></i>
+                            <div>
+                                <h4>Natural Products</h4>
+                                <p>Premium organic and cruelty-free products</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3>Hair Styling</h3>
+                    <p>Professional cuts, coloring, and styling for all hair types</p>
+                    <div class="service-price">Starting from $45</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Facial Treatments</h3>
+                    <p>Rejuvenating facials and skincare treatments</p>
+                    <div class="service-price">Starting from $65</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hand-sparkles"></i>
+                    </div>
+                    <h3>Nail Care</h3>
+                    <p>Manicures, pedicures, and nail art services</p>
+                    <div class="service-price">Starting from $35</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Eyebrow & Lashes</h3>
+                    <p>Shaping, tinting, and extension services</p>
+                    <div class="service-price">Starting from $25</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Makeup Services</h3>
+                    <p>Professional makeup for special occasions</p>
+                    <div class="service-price">Starting from $80</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-massage"></i>
+                    </div>
+                    <h3>Massage Therapy</h3>
+                    <p>Relaxing and therapeutic massage treatments</p>
+                    <div class="service-price">Starting from $90</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Our Work</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="img/coming8.jpg" alt="Hair Styling">
+                    <div class="gallery-overlay">
+                        <h4>Hair Styling</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/coming8.jpg" alt="Facial Treatment">
+                    <div class="gallery-overlay">
+                        <h4>Facial Treatment</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/coming8.jpg" alt="Nail Art">
+                    <div class="gallery-overlay">
+                        <h4>Nail Art</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/m2.jpg" alt="Makeup">
+                    <div class="gallery-overlay">
+                        <h4>Makeup</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/m2.jpg" alt="Eyebrows & Lashes">
+                    <div class="gallery-overlay">
+                        <h4>Eyebrows & Lashes</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img/m2.jpg" alt="Massage">
+                    <div class="gallery-overlay">
+                        <h4>Massage Therapy</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Clients Say</h2>
+            <div class="testimonials-slider">
+                <div class="testimonial active">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Amazing service! The staff is so professional and the results are always perfect. I've been coming here for 3 years and wouldn't go anywhere else."</p>
+                        <div class="testimonial-author">
+                            <img src="img/coming10.jpg" alt="Sarah Johnson">
+                            <div>
+                                <h4>Sarah Johnson</h4>
+                                <span>Regular Client</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"The best beauty salon in town! They transformed my look completely for my wedding. The makeup and hair styling were absolutely stunning."</p>
+                        <div class="testimonial-author">
+                            <img src="img/coming8.jpg" alt="Emily Davis">
+                            <div>
+                                <h4>Emily Davis</h4>
+                                <span>Bride</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Exceptional service and attention to detail. The facial treatments here are incredible and my skin has never looked better!"</p>
+                        <div class="testimonial-author">
+                            <img src="img/coming9.jpg" alt="Maria Rodriguez">
+                            <div>
+                                <h4>Maria Rodriguez</h4>
+                                <span>Skincare Client</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-dots">
+                <span class="dot active" onclick="currentTestimonial(1)"></span>
+                <span class="dot" onclick="currentTestimonial(2)"></span>
+                <span class="dot" onclick="currentTestimonial(3)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Beauty Street, Fashion District<br>New York, NY 10001</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>(555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@glamourbeauty.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Hours</h4>
+                            <p>Mon-Fri: 9AM-8PM<br>Sat-Sun: 10AM-6PM</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="submitContactForm(event)">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" name="phone" placeholder="Your Phone">
+                    </div>
+                    <div class="form-group">
+                        <select id="service" name="service" required>
+                            <option value="">Select Service</option>
+                            <option value="hair">Hair Styling</option>
+                            <option value="facial">Facial Treatment</option>
+                            <option value="nails">Nail Care</option>
+                            <option value="eyebrows">Eyebrow & Lashes</option>
+                            <option value="makeup">Makeup Services</option>
+                            <option value="massage">Massage Therapy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Your Message" rows="5"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Glamour Beauty Salon</h3>
+                    <p>Your premier destination for luxury beauty treatments and professional styling services.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Hair Styling</a></li>
+                        <li><a href="#">Facial Treatments</a></li>
+                        <li><a href="#">Nail Care</a></li>
+                        <li><a href="#">Makeup Services</a></li>
+                        <li><a href="#">Massage Therapy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Beauty Street, NY 10001</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@glamourbeauty.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Glamour Beauty Salon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookingModal()">&times;</span>
+            <h2>Book Your Appointment</h2>
+            <form class="booking-form" onsubmit="submitBooking(event)">
+                <div class="form-group">
+                    <input type="text" id="bookingName" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="bookingEmail" name="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="bookingPhone" name="phone" placeholder="Your Phone" required>
+                </div>
+                <div class="form-group">
+                    <select id="bookingService" name="service" required>
+                        <option value="">Select Service</option>
+                        <option value="hair">Hair Styling - $45+</option>
+                        <option value="facial">Facial Treatment - $65+</option>
+                        <option value="nails">Nail Care - $35+</option>
+                        <option value="eyebrows">Eyebrow & Lashes - $25+</option>
+                        <option value="makeup">Makeup Services - $80+</option>
+                        <option value="massage">Massage Therapy - $90+</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="date" id="bookingDate" name="date" required>
+                </div>
+                <div class="form-group">
+                    <select id="bookingTime" name="time" required>
+                        <option value="">Select Time</option>
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="12:00">12:00 PM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                        <option value="17:00">5:00 PM</option>
+                        <option value="18:00">6:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea id="bookingNotes" name="notes" placeholder="Special requests or notes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Book Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+      // Mobile Navigation Toggle
+const mobileMenu = document.getElementById("mobile-menu")
+const navMenu = document.getElementById("nav-menu")
+
+mobileMenu.addEventListener("click", () => {
+  mobileMenu.classList.toggle("active")
+  navMenu.classList.toggle("active")
+})
+
+// Close mobile menu when clicking on a link
+document.querySelectorAll(".nav-link").forEach((link) => {
+  link.addEventListener("click", () => {
+    mobileMenu.classList.remove("active")
+    navMenu.classList.remove("active")
+  })
+})
+
+// Navbar scroll effect
+window.addEventListener("scroll", () => {
+  const navbar = document.getElementById("navbar")
+  if (window.scrollY > 50) {
+    navbar.classList.add("scrolled")
+  } else {
+    navbar.classList.remove("scrolled")
+  }
+})
+
+// Smooth scrolling for navigation links
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener("click", function (e) {
+    e.preventDefault()
+    const target = document.querySelector(this.getAttribute("href"))
+    if (target) {
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      })
+    }
+  })
+})
+
+// Testimonials Slider
+let currentTestimonialIndex = 1
+
+function currentTestimonial(n) {
+  showTestimonial((currentTestimonialIndex = n))
+}
+
+function showTestimonial(n) {
+  const testimonials = document.querySelectorAll(".testimonial")
+  const dots = document.querySelectorAll(".dot")
+
+  if (n > testimonials.length) {
+    currentTestimonialIndex = 1
+  }
+  if (n < 1) {
+    currentTestimonialIndex = testimonials.length
+  }
+
+  testimonials.forEach((testimonial) => {
+    testimonial.classList.remove("active")
+  })
+
+  dots.forEach((dot) => {
+    dot.classList.remove("active")
+  })
+
+  testimonials[currentTestimonialIndex - 1].classList.add("active")
+  dots[currentTestimonialIndex - 1].classList.add("active")
+}
+
+// Auto-advance testimonials
+setInterval(() => {
+  currentTestimonialIndex++
+  if (currentTestimonialIndex > document.querySelectorAll(".testimonial").length) {
+    currentTestimonialIndex = 1
+  }
+  showTestimonial(currentTestimonialIndex)
+}, 5000)
+
+// Booking Modal Functions
+function openBookingModal() {
+  document.getElementById("bookingModal").style.display = "block"
+  document.body.style.overflow = "hidden"
+
+  // Set minimum date to today
+  const today = new Date().toISOString().split("T")[0]
+  document.getElementById("bookingDate").setAttribute("min", today)
+}
+
+function closeBookingModal() {
+  document.getElementById("bookingModal").style.display = "none"
+  document.body.style.overflow = "auto"
+}
+
+// Close modal when clicking outside
+window.addEventListener("click", (event) => {
+  const modal = document.getElementById("bookingModal")
+  if (event.target === modal) {
+    closeBookingModal()
+  }
+})
+
+// Close modal with Escape key
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeBookingModal()
+  }
+})
+
+// Form Submissions
+function submitBooking(event) {
+  event.preventDefault()
+
+  const formData = new FormData(event.target)
+  const bookingData = {
+    name: formData.get("name"),
+    email: formData.get("email"),
+    phone: formData.get("phone"),
+    service: formData.get("service"),
+    date: formData.get("date"),
+    time: formData.get("time"),
+    notes: formData.get("notes"),
+  }
+
+  // Simulate booking submission
+  const submitButton = event.target.querySelector('button[type="submit"]')
+  const originalText = submitButton.textContent
+
+  submitButton.textContent = "Booking..."
+  submitButton.disabled = true
+
+  setTimeout(() => {
+    alert(
+      `Thank you, ${bookingData.name}! Your appointment for ${bookingData.service} on ${bookingData.date} at ${bookingData.time} has been booked. We'll contact you shortly to confirm.`,
+    )
+
+    // Reset form and close modal
+    event.target.reset()
+    closeBookingModal()
+
+    submitButton.textContent = originalText
+    submitButton.disabled = false
+  }, 2000)
+}
+
+function submitContactForm(event) {
+  event.preventDefault()
+
+  const formData = new FormData(event.target)
+  const contactData = {
+    name: formData.get("name"),
+    email: formData.get("email"),
+    phone: formData.get("phone"),
+    service: formData.get("service"),
+    message: formData.get("message"),
+  }
+
+  // Simulate contact form submission
+  const submitButton = event.target.querySelector('button[type="submit"]')
+  const originalText = submitButton.textContent
+
+  submitButton.textContent = "Sending..."
+  submitButton.disabled = true
+
+  setTimeout(() => {
+    alert(`Thank you, ${contactData.name}! Your message has been sent. We'll get back to you within 24 hours.`)
+
+    // Reset form
+    event.target.reset()
+
+    submitButton.textContent = originalText
+    submitButton.disabled = false
+  }, 2000)
+}
+
+// Intersection Observer for animations
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: "0px 0px -50px 0px",
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("fade-in-up")
+    }
+  })
+}, observerOptions)
+
+// Observe elements for animation
+document.addEventListener("DOMContentLoaded", () => {
+  const animateElements = document.querySelectorAll(".service-card, .gallery-item, .testimonial, .contact-item")
+  animateElements.forEach((el) => {
+    el.classList.add("loading")
+    observer.observe(el)
+  })
+})
+
+// Gallery lightbox effect (simple version)
+document.querySelectorAll(".gallery-item").forEach((item) => {
+  item.addEventListener("click", () => {
+    const img = item.querySelector("img")
+    const lightbox = document.createElement("div")
+    lightbox.className = "lightbox"
+    lightbox.innerHTML = `
+            <div class="lightbox-content">
+                <span class="lightbox-close">&times;</span>
+                <img src="${img.src}" alt="${img.alt}">
+            </div>
+        `
+
+    lightbox.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            cursor: pointer;
+        `
+
+    const content = lightbox.querySelector(".lightbox-content")
+    content.style.cssText = `
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        `
+
+    const closeBtn = lightbox.querySelector(".lightbox-close")
+    closeBtn.style.cssText = `
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        `
+
+    const lightboxImg = lightbox.querySelector("img")
+    lightboxImg.style.cssText = `
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+        `
+
+    document.body.appendChild(lightbox)
+    document.body.style.overflow = "hidden"
+
+    // Close lightbox
+    const closeLightbox = () => {
+      document.body.removeChild(lightbox)
+      document.body.style.overflow = "auto"
+    }
+
+    lightbox.addEventListener("click", closeLightbox)
+    closeBtn.addEventListener("click", closeLightbox)
+
+    // Prevent closing when clicking on image
+    lightboxImg.addEventListener("click", (e) => {
+      e.stopPropagation()
+    })
+  })
+})
+
+// Add loading states to buttons
+document.querySelectorAll(".btn").forEach((button) => {
+  button.addEventListener("click", function () {
+    if (this.type !== "submit") {
+      this.style.transform = "scale(0.95)"
+      setTimeout(() => {
+        this.style.transform = "scale(1)"
+      }, 150)
+    }
+  })
+})
+
+// Parallax effect for hero section
+window.addEventListener("scroll", () => {
+  const scrolled = window.pageYOffset
+  const heroImage = document.querySelector(".hero-image img")
+  if (heroImage) {
+    heroImage.style.transform = `translateY(${scrolled * 0.1}px)`
+  }
+})
+
+// Add hover effects to service cards
+document.querySelectorAll(".service-card").forEach((card) => {
+  card.addEventListener("mouseenter", function () {
+    this.style.transform = "translateY(-10px) scale(1.02)"
+  })
+
+  card.addEventListener("mouseleave", function () {
+    this.style.transform = "translateY(0) scale(1)"
+  })
+})
+
+// Initialize everything when DOM is loaded
+document.addEventListener("DOMContentLoaded", () => {
+  // Add loaded class to trigger animations
+  setTimeout(() => {
+    document.querySelectorAll(".loading").forEach((el) => {
+      el.classList.add("loaded")
+    })
+  }, 100)
+
+  // Set current year in footer
+  const currentYear = new Date().getFullYear()
+  const footerText = document.querySelector(".footer-bottom p")
+  if (footerText) {
+    footerText.innerHTML = footerText.innerHTML.replace("2024", currentYear)
+  }
+})
+
+    </script>
+</body>
+</html>
